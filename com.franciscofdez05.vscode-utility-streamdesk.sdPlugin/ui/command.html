@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<title>Ejecutar comando</title>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="common.css" />
+		<script src="vendor/sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Comando">
+			<sdpi-select setting="preset" default="custom">
+				<option value="custom">Otro (escribe el identificador)</option>
+				<option value="workbench.action.files.save">Guardar archivo</option>
+				<option value="workbench.action.files.saveAll">Guardar todo</option>
+				<option value="editor.action.formatDocument">Formatear documento</option>
+				<option value="workbench.action.showCommands">Paleta de comandos</option>
+				<option value="workbench.action.quickOpen">Abrir archivo</option>
+				<option value="workbench.action.findInFiles">Buscar en archivos</option>
+				<option value="workbench.view.explorer">Explorador</option>
+				<option value="workbench.view.scm">Control de código</option>
+				<option value="workbench.view.extensions">Extensiones</option>
+				<option value="workbench.actions.view.problems">Problemas</option>
+				<option value="workbench.action.output.toggleOutput">Salida</option>
+				<option value="workbench.action.splitEditor">Dividir editor</option>
+				<option value="workbench.action.closeActiveEditor">Cerrar pestaña</option>
+				<option value="workbench.action.openSettings">Ajustes</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Identificador" data-when="preset=custom">
+			<sdpi-textfield setting="command" placeholder="workbench.action.files.save" maxlength="200"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="Argumentos" data-when="preset=custom">
+			<sdpi-textfield setting="args" placeholder="[] en JSON, opcional" maxlength="1000"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="Texto">
+			<sdpi-textfield setting="label" placeholder="Opcional" maxlength="30"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="Ventana">
+			<sdpi-select setting="window" datasource="getWindows" default="focused" loading="Cargando..." show-refresh></sdpi-select>
+		</sdpi-item>
+		<sdpi-item>
+			<p class="note">Los comandos que no estén en tu lista permitida piden confirmación en VS Code.</p>
+		</sdpi-item>
+		<script src="common.js"></script>
+	</body>
+</html>

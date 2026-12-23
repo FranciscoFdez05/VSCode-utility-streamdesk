@@ -1,0 +1,7 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{ "label": "correcta", "type": "process", "command": "node", "args": ["-e", "process.exit(0)"], "problemMatcher": [] },
+		{ "label": "fallida", "type": "process", "command": "node", "args": ["-e", "process.exit(3)"], "problemMatcher": [] }
+	]
+}

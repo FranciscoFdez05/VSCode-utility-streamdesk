@@ -1,0 +1,12 @@
+# Dependencias
+node_modules/
+
+# Resultados de compilacion y paquetes
+dist/
+*.sdPlugin/bin/
+*.sdPlugin/logs/
+*.vsix
+
+# Descargas de @vscode/test-electron
+.vscode-test/
+instalar.log

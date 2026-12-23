@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<title>Tarea</title>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="common.css" />
+		<script src="vendor/sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Tarea">
+			<sdpi-select setting="taskKey" datasource="getTasks" loading="Buscando tareas..." placeholder="Elige una tarea" show-refresh></sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Ventana">
+			<sdpi-select setting="window" datasource="getWindows" default="focused" loading="Cargando..." show-refresh></sdpi-select>
+		</sdpi-item>
+		<sdpi-item>
+			<p class="note">La primera vez, VS Code pide confirmación.</p>
+		</sdpi-item>
+		<script src="common.js"></script>
+	</body>
+</html>

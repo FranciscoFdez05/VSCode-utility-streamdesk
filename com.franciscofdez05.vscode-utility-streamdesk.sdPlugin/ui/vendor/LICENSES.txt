@@ -1,0 +1,9 @@
+sdpi-components v4.0.1
+https://github.com/GeekyEggo/sdpi-components
+Copyright Corsair Memory Inc. and other contributors
+SPDX-License-Identifier: MIT
+
+Lit (incluido en sdpi-components.js)
+https://lit.dev/
+Copyright 2019 Google LLC
+SPDX-License-Identifier: BSD-3-Clause

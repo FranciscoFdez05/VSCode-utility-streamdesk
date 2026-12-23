@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<title>Atajo</title>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="common.css" />
+		<script src="vendor/sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Atajo">
+			<sdpi-select setting="shortcut" default="saveAll">
+				<option value="saveAll">Guardar todo</option>
+				<option value="formatDocument">Formatear documento</option>
+				<option value="commandPalette">Paleta de comandos</option>
+				<option value="quickOpen">Apertura rápida</option>
+				<option value="zenMode">Modo zen</option>
+				<option value="sidebar">Barra lateral</option>
+				<option value="secondarySidebar">Barra lateral secundaria</option>
+				<option value="panel">Panel inferior</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Ventana">
+			<sdpi-select setting="window" datasource="getWindows" default="focused" loading="Cargando..." show-refresh></sdpi-select>
+		</sdpi-item>
+		<script src="common.js"></script>
+	</body>
+</html>

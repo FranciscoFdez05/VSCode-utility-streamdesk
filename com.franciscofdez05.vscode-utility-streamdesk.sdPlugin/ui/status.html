@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<title>Estado</title>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="common.css" />
+		<script src="vendor/sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Mostrar">
+			<sdpi-select setting="kind" default="problems">
+				<option value="problems">Errores y avisos</option>
+				<option value="unsaved">Archivos sin guardar</option>
+				<option value="editor">Archivo y lenguaje</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Ventana">
+			<sdpi-select setting="window" datasource="getWindows" default="focused" loading="Cargando..." show-refresh></sdpi-select>
+		</sdpi-item>
+		<script src="common.js"></script>
+	</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<title>Conexión</title>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="common.css" />
+		<script src="vendor/sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Estado">
+			<span id="status">Esperando respuesta...</span>
+		</sdpi-item>
+		<sdpi-item label="Código">
+			<input id="code" type="text" readonly value="Oculto" />
+		</sdpi-item>
+		<sdpi-item>
+			<button id="showCode">Mostrar y copiar</button>
+			<button id="newCode">Generar otro</button>
+		</sdpi-item>
+		<sdpi-item>
+			<p class="note">En VS Code, abre la paleta (Ctrl+Mayús+P), ejecuta "Stream Deck: Emparejar" y pega el código. Generar otro desconecta todas las ventanas.</p>
+		</sdpi-item>
+		<sdpi-item label="Puerto">
+			<input id="port" type="number" min="1024" max="65530" />
+			<button id="savePort">Guardar</button>
+		</sdpi-item>
+		<sdpi-item label="Ventana">
+			<sdpi-select setting="window" datasource="getWindows" default="focused" loading="Cargando..." show-refresh></sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Entorno">
+			<span id="environment"></span>
+		</sdpi-item>
+		<script src="connection.js"></script>
+	</body>
+</html>

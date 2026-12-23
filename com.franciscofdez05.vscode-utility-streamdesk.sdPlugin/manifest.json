@@ -1,0 +1,202 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+	"Name": "VSCode Utility Streamdesk",
+	"Version": "0.2.0.0",
+	"Author": "Francisco",
+	"Description": "Controla y vigila Visual Studio Code desde el Stream Deck.",
+	"Actions": [
+		{
+			"Name": "Conexión",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.connection",
+			"Icon": "imgs/actions/connection/icon",
+			"Tooltip": "Muestra si VS Code está conectado y permite emparejarlo.",
+			"PropertyInspectorPath": "ui/connection.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/connection/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Ejecutar comando",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.command",
+			"Icon": "imgs/actions/command/icon",
+			"Tooltip": "Ejecuta cualquier comando de VS Code que hayas permitido.",
+			"PropertyInspectorPath": "ui/command.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/command/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Atajo",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.shortcut",
+			"Icon": "imgs/actions/shortcut/icon",
+			"Tooltip": "Guardar todo, formatear, paleta, apertura rápida, modo zen y barras.",
+			"PropertyInspectorPath": "ui/shortcut.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/shortcut/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Tarea",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.task",
+			"Icon": "imgs/actions/task/icon",
+			"Tooltip": "Ejecuta una tarea y muestra si está en curso o si ha fallado.",
+			"PropertyInspectorPath": "ui/task.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/task/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Depuración",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.debug",
+			"Icon": "imgs/actions/debug/icon",
+			"Tooltip": "Inicia, para o avanza paso a paso, y muestra si hay una sesión.",
+			"PropertyInspectorPath": "ui/debug.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/debug/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Terminal",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.terminal",
+			"Icon": "imgs/actions/terminal/icon",
+			"Tooltip": "Abre el terminal o ejecuta un comando fijo.",
+			"PropertyInspectorPath": "ui/terminal.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/terminal/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Git",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.git",
+			"Icon": "imgs/actions/git/icon",
+			"Tooltip": "Muestra la rama y los cambios, y hace commit, push, pull o sincroniza.",
+			"PropertyInspectorPath": "ui/git.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/git/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Estado",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.status",
+			"Icon": "imgs/actions/status/icon",
+			"Tooltip": "Muestra errores y avisos, archivos sin guardar o el archivo activo.",
+			"PropertyInspectorPath": "ui/status.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/status/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Ventanas",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.window",
+			"Icon": "imgs/actions/window/icon",
+			"Tooltip": "Cambia de ventana o abre una carpeta reciente.",
+			"PropertyInspectorPath": "ui/window.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/window/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Dial",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.dial",
+			"Icon": "imgs/actions/dial/icon",
+			"Tooltip": "Cambia de pestaña o de zoom al girar.",
+			"PropertyInspectorPath": "ui/dial.html",
+			"Controllers": [
+				"Encoder"
+			],
+			"Encoder": {
+				"layout": "$A1",
+				"TriggerDescription": {
+					"Rotate": "Cambiar",
+					"Push": "Lista de pestañas o zoom normal"
+				}
+			},
+			"States": [
+				{
+					"Image": "imgs/actions/dial/key"
+				}
+			]
+		}
+	],
+	"Category": "VSCode Utility Streamdesk",
+	"CategoryIcon": "imgs/plugin/category",
+	"CodePath": "bin/plugin.js",
+	"Icon": "imgs/plugin/icon",
+	"SDKVersion": 3,
+	"Software": {
+		"MinimumVersion": "7.1"
+	},
+	"OS": [
+		{
+			"Platform": "windows",
+			"MinimumVersion": "10"
+		}
+	],
+	"Nodejs": {
+		"Version": "24"
+	},
+	"UUID": "com.franciscofdez05.vscode-utility-streamdesk"
+}

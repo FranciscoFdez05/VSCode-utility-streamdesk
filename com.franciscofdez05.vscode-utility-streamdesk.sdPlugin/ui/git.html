@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<title>Git</title>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="common.css" />
+		<script src="vendor/sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Acción">
+			<sdpi-select setting="operation" default="view">
+				<option value="view">Ver rama y cambios</option>
+				<option value="commit">Commit</option>
+				<option value="push">Push</option>
+				<option value="pull">Pull</option>
+				<option value="sync">Sincronizar</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Ventana">
+			<sdpi-select setting="window" datasource="getWindows" default="focused" loading="Cargando..." show-refresh></sdpi-select>
+		</sdpi-item>
+		<sdpi-item data-when="operation=commit">
+			<p class="note">El commit usa el mensaje escrito en el panel de Git de VS Code. Si está vacío, lo pide.</p>
+		</sdpi-item>
+		<script src="common.js"></script>
+	</body>
+</html>
