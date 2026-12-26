@@ -127,6 +127,40 @@ export async function run(): Promise<void> {
 			assert.equal((await request(body)).error, undefined);
 			assert.ok(vscode.window.terminals.some((terminal) => terminal.name === "Stream Deck"));
 		},
+		"abre el terminal nuevo en la carpeta del proyecto": async () => {
+			const before = new Set(vscode.window.terminals);
+			assert.equal((await request({ action: "openTerminal", isAdmin: false })).error, undefined);
+			const terminal = await waitFor(() => vscode.window.terminals.find((item) => !before.has(item)), "terminal nuevo");
+			const { cwd } = terminal.creationOptions as vscode.TerminalOptions;
+			assert.equal(cwd instanceof vscode.Uri ? cwd.fsPath : cwd, folder);
+			terminal.dispose();
+		},
+		"abre una pagina en una pestana solo con permiso": async () => {
+			const body: RequestBody = { action: "openUrl", url: "http://127.0.0.1:9/", isInEditor: true };
+			const countTabs = (): number => vscode.window.tabGroups.all.flatMap((group) => group.tabs).length;
+			const before = countTabs();
+			api.setConfirmationAnswer(undefined);
+			assert.equal((await request(body)).error, "denied");
+			assert.equal(countTabs(), before);
+			api.setConfirmationAnswer("once");
+			assert.equal((await request(body)).error, undefined);
+			await waitFor(() => countTabs() > before, "pestana con la pagina");
+		},
+		"avisa si falta la extension de un asistente": async () => {
+			assert.equal((await request({ action: "openAssistant", assistant: "claude", place: "panel" })).error, "notInstalled");
+		},
+		"abre el chat de Claude en la columna activa si no hay otro": async () => {
+			const calls: unknown[][] = [];
+			const registration = vscode.commands.registerCommand("claude-vscode.editor.open", (...args: unknown[]) => calls.push(args));
+			const body: RequestBody = { action: "openAssistant", assistant: "claude", place: "new" };
+			assert.equal((await request(body)).error, undefined);
+			const panel = vscode.window.createWebviewPanel("claudeVSCodePanel", "Chat", vscode.ViewColumn.Active);
+			await waitFor(() => vscode.window.tabGroups.all.some((group) => group.tabs.some((tab) => tab.label === "Chat")), "pestana del chat");
+			assert.equal((await request(body)).error, undefined);
+			panel.dispose();
+			registration.dispose();
+			assert.deepEqual(calls.map((args) => args[2]), [vscode.ViewColumn.Active, undefined]);
+		},
 		"muestra Git y hace commit con confirmacion": async () => {
 			const git = await waitFor(() => getState()?.git, "repositorio");
 			assert.equal(git.branch, "principal");
@@ -171,6 +205,7 @@ export async function run(): Promise<void> {
 			api.setConfirmationAnswer("always");
 			const bodies: RequestBody[] = [
 				{ action: "runTerminalCommand", text: "echo x" },
+				{ action: "openTerminal", isAdmin: true },
 				{ action: "runTask", taskKey: "x" },
 				{ action: "listTasks" },
 				{ action: "debug", operation: "start" },

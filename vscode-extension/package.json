@@ -2,7 +2,7 @@
 	"name": "vscode-utility-streamdesk",
 	"displayName": "VSCode Utility Streamdesk",
 	"description": "Controla y vigila VS Code desde un Stream Deck, con el software de Elgato o con OpenDeck.",
-	"version": "0.2.0",
+	"version": "0.4.0",
 	"publisher": "franciscofdez05",
 	"license": "MIT",
 	"repository": {
@@ -77,6 +77,12 @@
 						"editor.action.formatDocument",
 						"workbench.action.showCommands",
 						"workbench.action.quickOpen",
+						"workbench.action.quickOpenWithModes",
+						"workbench.action.gotoSymbol",
+						"workbench.action.quickchat.toggle",
+						"workbench.action.files.newUntitledFile",
+						"workbench.action.newWindow",
+						"workbench.action.reopenClosedEditor",
 						"workbench.action.showAllEditors",
 						"workbench.action.openRecent",
 						"workbench.action.openSettings",
@@ -95,6 +101,9 @@
 						"workbench.action.output.toggleOutput",
 						"workbench.action.terminal.toggleTerminal",
 						"workbench.action.terminal.new",
+						"workbench.action.terminal.openNativeConsole",
+						"workbench.action.terminal.split",
+						"workbench.action.terminal.clear",
 						"workbench.action.debug.start",
 						"workbench.action.debug.stop",
 						"workbench.action.debug.restart",
@@ -109,6 +118,12 @@
 						"git.pull",
 						"git.sync"
 					]
+				},
+				"vscodeUtilityStreamdesk.fileManager": {
+					"type": "string",
+					"default": "",
+					"scope": "application",
+					"markdownDescription": "Ruta del programa con el que la acción **Carpeta** abre las carpetas. Vacío, usa el predeterminado del sistema."
 				},
 				"vscodeUtilityStreamdesk.confirmGitOperations": {
 					"type": "array",

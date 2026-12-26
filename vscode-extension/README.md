@@ -2,7 +2,7 @@
 
 Controla y vigila VS Code desde un Stream Deck, con el software de Elgato o con [OpenDeck](https://github.com/nekename/OpenDeck). Funciona en Windows y Linux.
 
-**Esta extensión necesita el plugin de Stream Deck del mismo proyecto.** Descárgalo en [GitHub](https://github.com/FranciscoFdez05/VSCode-utility-streamdesk).
+**Esta extensión necesita el plugin de Stream Deck del mismo proyecto.** Descárgalo en [GitHub](https://github.com/FranciscoFdez05/VSCode-utility-streamdesk/releases/latest), en la misma versión que la extensión.
 
 ## Qué permite
 

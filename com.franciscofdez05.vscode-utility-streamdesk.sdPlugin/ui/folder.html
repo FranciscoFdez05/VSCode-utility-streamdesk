@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<title>Carpeta</title>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="common.css" />
+		<script src="vendor/sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Abrir">
+			<sdpi-select setting="mode" default="project">
+				<option value="project">La carpeta del proyecto</option>
+				<option value="file">La carpeta del archivo activo</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item>
+			<p class="note">Usa tu gestor de archivos predeterminado. Para elegir otro, cambia vscodeUtilityStreamdesk.fileManager en los ajustes de VS Code.</p>
+		</sdpi-item>
+		<sdpi-item label="Ventana">
+			<sdpi-select setting="window" datasource="getWindows" default="focused" loading="Cargando..." show-refresh></sdpi-select>
+		</sdpi-item>
+		<script src="common.js"></script>
+	</body>
+</html>

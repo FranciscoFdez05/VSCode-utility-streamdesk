@@ -7,7 +7,7 @@ export type ApprovalStorage = {
 };
 
 export type ApprovalSubject = {
-	kind: "command" | "task" | "terminal";
+	kind: "command" | "task" | "terminal" | "url";
 	// Carpeta en la que vale el permiso.
 	workspace: string;
 	content: unknown;

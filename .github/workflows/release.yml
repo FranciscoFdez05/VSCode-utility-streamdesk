@@ -1,12 +1,15 @@
-# Al subir una etiqueta X.Y.Z (o vX.Y.Z) compila el plugin, pasa los tests y publica
-# en una release el .streamDeckPlugin y la extension de VS Code (.vsix).
+# En cada subida a main o pull request compila el plugin y pasa los tests.
+# Con una etiqueta vX.Y.Z, ademas, deja en borrador una release con el .streamDeckPlugin,
+# la extension de VS Code (.vsix) y sus hashes. La descripcion sale del CHANGELOG.
 name: Release
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v[0-9]*"
-      - "[0-9]*"
+  pull_request:
 
 permissions:
   contents: write
@@ -16,14 +19,15 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
 
       - name: Comprobar que la etiqueta coincide con las versiones
+        if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         run: |
           $expected = "${{ github.ref_name }}".TrimStart("v")
@@ -40,19 +44,19 @@ jobs:
 
       - run: npm ci
       - run: npm run lint
-      # Los tests arrancan el plugin compilado, asi que se empaqueta antes.
-      - run: npm run validate
+      # La validacion y los tests necesitan el plugin compilado, asi que se empaqueta antes.
       - run: npm run pack
+      - run: npm run validate
       - run: npm test
       - run: npm run test:extension
+      - run: npm run release:files
 
-      - name: Publicar la release
+      - name: Crear el borrador de la release
+        if: startsWith(github.ref, 'refs/tags/v')
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >
-          gh release create "${{ github.ref_name }}"
-          "dist/com.franciscofdez05.vscode-utility-streamdesk.streamDeckPlugin"
-          "dist/vscode-utility-streamdesk.vsix"
-          --title "${{ github.ref_name }}"
-          --generate-notes
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          $files = (Get-ChildItem dist/release -File).FullName
+          gh release create "${{ github.ref_name }}" $files --draft --verify-tag --title "VSCode Utility Streamdesk $version" --notes-file dist/release-notes.md

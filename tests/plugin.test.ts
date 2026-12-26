@@ -1,3 +1,4 @@
+import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { BridgeClient, type BridgeClientOptions } from "../src/bridge/bridge-client.js";
@@ -60,13 +61,25 @@ describe.each(["windows", "linux"] as const)("plugin compilado, lanzado como Ope
 	});
 
 	it("sin VS Code lo dice en todas las teclas y avisa al pulsar", async () => {
-		const names = ["connection", "command", "shortcut", "task", "debug", "terminal", "git", "status", "window"];
+		const names = ["connection", "command", "shortcut", "task", "debug", "terminal", "git", "status", "window", "assistant", "web", "folder"];
 		names.forEach((name) => host.send("willAppear", name));
 		for (const name of names) {
 			await host.waitFor(hasTitle(name, "Sin\nVS Code"));
 			host.send("keyDown", name);
 			await host.waitFor(hasAlert(name));
 		}
+	});
+
+	it("abre VS Code sin ninguna ventana conectada", async () => {
+		// Un programa que termina solo hace de VS Code.
+		const program = process.platform === "win32" ? path.join(process.env.SystemRoot ?? "", "System32", "whoami.exe") : "true";
+		host.send("willAppear", "launch", { program });
+		await host.waitFor(hasTitle("launch", "Abrir\nVS Code"));
+		host.send("keyDown", "launch", { program });
+		await host.waitFor((message) => message.event === "showOk" && message.context === "launch");
+		host.send("keyDown", "launch", { program: "no-existe-este-programa" });
+		await host.waitFor(hasTitle("launch", "Falta\nVS Code"));
+		await host.waitFor(hasAlert("launch"));
 	});
 
 	it("distingue una ventana sin emparejar", async () => {
@@ -113,7 +126,16 @@ describe.each(["windows", "linux"] as const)("plugin compilado, lanzado como Ope
 			["debug", { operation: "stepInto" }, { action: "debug", operation: "stepInto" }],
 			["terminal", { mode: "command", text: "npm test" }, { action: "runTerminalCommand", text: "npm test" }],
 			["git", { operation: "push" }, { action: "git", operation: "push" }],
-			["window", { mode: "folder", folderUri: "file:///x" }, { action: "openFolder", uri: "file:///x" }]
+			["window", { mode: "folder", folderUri: "file:///x" }, { action: "openFolder", uri: "file:///x" }],
+			["shortcut", { shortcut: "search" }, { action: "executeCommand", command: "workbench.action.quickOpenWithModes" }],
+			["terminal", { mode: "new" }, { action: "openTerminal", isAdmin: false }],
+			["terminal", { mode: "admin" }, { action: "openTerminal", isAdmin: true }],
+			["terminal", { mode: "external" }, { action: "executeCommand", command: "workbench.action.terminal.openNativeConsole" }],
+			["assistant", {}, { action: "openAssistant", assistant: "claude", place: "new" }],
+			["assistant", { place: "panel" }, { action: "openAssistant", assistant: "claude", place: "panel" }],
+			["assistant", { assistant: "chatgpt", place: "new" }, { action: "openAssistant", assistant: "chatgpt", place: "new" }],
+			["web", { url: "localhost:3000", place: "editor" }, { action: "openUrl", url: "http://localhost:3000/", isInEditor: true }],
+			["folder", {}, { action: "openFileManager", target: "project" }]
 		];
 		for (const [name, settings, expected] of cases) {
 			host.send("willAppear", name, settings);

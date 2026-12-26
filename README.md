@@ -9,7 +9,7 @@
 <h1 align="center">VSCode-utility-streamdesk</h1>
 
 <p align="center">
-	<img src="https://img.shields.io/badge/versi%C3%B3n-0.2.0-4EA1FF" alt="Versión 0.2.0" />
+	<img src="https://img.shields.io/badge/versi%C3%B3n-0.4.0-4EA1FF" alt="Versión 0.4.0" />
 	<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 y 11" />
 	<img src="https://img.shields.io/badge/Linux-con%20OpenDeck-FCC624" alt="Linux con OpenDeck" />
 	<img src="https://img.shields.io/badge/licencia-MIT-blue" alt="Licencia MIT" />
@@ -20,7 +20,7 @@ Controla y vigila Visual Studio Code desde un Stream Deck, con el software ofici
 Las teclas muestran el estado real de VS Code, y todo pasa dentro de tu equipo.
 
 <p align="center">
-	<img src="assets/preview.png" alt="Teclas de ejemplo: conexión, Git, errores, tareas, depuración, terminal, archivos sin guardar, paleta y ventanas" width="700" />
+	<img src="assets/preview.png" alt="Teclas de ejemplo: conexión, Git, errores, tareas, depuración, terminal, archivos sin guardar, paleta, ventanas, abrir VS Code, IA, página web, carpeta y terminal de administrador" width="700" />
 </p>
 
 ## ✨ Características ✨
@@ -28,14 +28,18 @@ Las teclas muestran el estado real de VS Code, y todo pasa dentro de tu equipo.
 | Acción | Qué hace | Qué muestra |
 | --- | --- | --- |
 | Conexión | Empareja el plugin con VS Code | La ventana conectada |
+| Abrir VS Code | Lo abre aunque esté cerrado. Si ya está abierto, abre otra ventana o, si lo eliges, lo trae delante. También abre una carpeta reciente | Su icono o la carpeta |
 | Ejecutar comando | Ejecuta cualquier comando, con argumentos si quieres | El texto que elijas |
-| Atajo | Guardar todo, formatear, paleta, apertura rápida, modo zen, barras y panel | Su icono |
+| Atajo | Buscador de VS Code, paleta, buscar texto, archivo o ventana nuevos, guardar todo, pestañas, barras y más | Su icono |
 | Tarea | Ejecuta una tarea de la carpeta | En curso, correcta o con error |
 | Depuración | Inicia, para, reinicia, continúa y avanza paso a paso | Si hay sesión y si está en pausa |
-| Terminal | Muestra el terminal, abre otro o ejecuta un comando fijo | Su texto |
+| Terminal | Abre un terminal en la carpeta del proyecto: en VS Code, externo o de administrador. También ejecuta un comando fijo | Su texto |
 | Git | Commit, push, pull y sincronizar | Rama y número de cambios |
 | Estado | Abre los problemas, guarda todo o busca un archivo | Errores y avisos, sin guardar, o archivo y lenguaje |
 | Ventanas | Cambia de ventana o abre una carpeta reciente | El nombre |
+| IA | Abre Claude, ChatGPT, Copilot o Gemini, en una pestaña junto a los chats, en la barra lateral o en la web | El asistente y dónde se abre |
+| Página web | Abre una dirección en el navegador o dentro de VS Code | La página |
+| Carpeta | Abre la carpeta del proyecto o del archivo activo en tu gestor de archivos | Su icono |
 | Dial | Cambia de pestaña o de zoom | La ventana |
 
 - Funciona con varias ventanas: cada tecla sigue a la enfocada, o a la que fijes.
@@ -57,29 +61,41 @@ VS Code 1.100 o superior, y una de estas combinaciones:
 
 ## 📦 Guía de instalación ⚙
 
-### Plugin: Windows con Elgato Stream Deck
+Hacen falta las dos piezas. Descárgalas de la [última versión](https://github.com/FranciscoFdez05/VSCode-utility-streamdesk/releases/latest):
 
-Haz doble clic en `instalar.cmd`, escribe `1` y confirma la instalación en la ventana de Stream Deck.
+| Pieza | Archivo |
+| --- | --- |
+| Plugin | `.streamDeckPlugin` |
+| Extensión de VS Code | `.vsix` |
 
-### Plugin: Windows con OpenDeck
+`SHA256SUMS` permite comprobar las descargas. Los cambios están en el [CHANGELOG](vscode-extension/CHANGELOG.md).
 
-Cierra OpenDeck desde la bandeja, haz doble clic en `instalar.cmd` y escribe `2`. Después, vuelve a abrir OpenDeck.
+### Plugin
 
-### Plugin: Linux con OpenDeck
-
-Cierra OpenDeck, ejecuta `sh instalar.sh` y vuelve a abrirlo. Con el Flatpak de OpenDeck, Node.js tiene que estar instalado en el sistema.
+- **Elgato Stream Deck:** haz doble clic en el `.streamDeckPlugin` y confirma la instalación.
+- **OpenDeck, en Windows o Linux:** en **Plugins**, instala el `.streamDeckPlugin` desde el archivo. Con el Flatpak, Node.js tiene que estar instalado en el sistema.
 
 ### Extensión de VS Code
 
-1. En la paleta (`Ctrl+Mayús+P`), elige **Extensions: Install from VSIX...** y abre `dist/vscode-utility-streamdesk.vsix`.
+1. En la paleta (`Ctrl+Mayús+P`), elige **Extensions: Install from VSIX...** y abre el `.vsix`.
 2. En el programa del Stream Deck, arrastra **Conexión** a una tecla. En sus ajustes, pulsa **Mostrar y copiar**.
 3. En la paleta de VS Code, ejecuta **Stream Deck: Emparejar** y pega el código.
 
 Solo se empareja una vez: vale para todas las ventanas, y para Elgato y OpenDeck.
 
-### Compilar a mano
+Al actualizar, instala las dos piezas a la vez: una versión antigua de la extensión no entiende las acciones nuevas.
 
-Hace falta Node.js 22.18 o superior. Los instaladores compilan por sí mismos.
+### Instalar desde el código
+
+Hace falta Node.js 22.18 o superior. Estos instaladores compilan las dos piezas, colocan el plugin y explican cómo instalar la extensión:
+
+| Sistema | Pasos |
+| --- | --- |
+| Windows con Elgato | Doble clic en `instalar.cmd` y escribe `1` |
+| Windows con OpenDeck | Cierra OpenDeck desde la bandeja, doble clic en `instalar.cmd` y escribe `2` |
+| Linux con OpenDeck | Cierra OpenDeck y ejecuta `sh instalar.sh` |
+
+Para compilar a mano:
 
 ```bash
 npm ci
@@ -98,6 +114,7 @@ Los dos paquetes quedan en `dist/`.
 | --- | --- |
 | `vscodeUtilityStreamdesk.allowedCommands` | Comandos que no piden confirmación |
 | `vscodeUtilityStreamdesk.confirmGitOperations` | Operaciones de Git que la piden siempre. Por defecto, commit y push |
+| `vscodeUtilityStreamdesk.fileManager` | Programa que abre las carpetas. Vacío, usa el predeterminado del sistema |
 | `vscodeUtilityStreamdesk.basePort` | Primer puerto. Tiene que ser el mismo que en la acción **Conexión** |
 
 El commit usa el mensaje escrito en el panel de Git. Si no hay archivos preparados, incluye todos los cambios, y la confirmación lo dice.
@@ -126,8 +143,10 @@ El plugin escucha solo en `127.0.0.1`. Este es el modelo de amenazas:
 - **Remote (SSH, WSL y contenedores):** la extensión corre en tu equipo. No muestra la rama ni los cambios, porque la extensión Git está en el otro lado. El resto no está probado.
 - **Dials:** en OpenDeck, revisados solo con su código. Hace falta un dispositivo con dials.
 - **Cambiar de ventana:** no llega a las ventanas sin carpeta. Windows puede limitarse a hacer parpadear la barra de tareas.
-- **Recientes:** aparecen las carpetas que hayas abierto con la extensión conectada. Hace falta una ventana de VS Code abierta.
+- **Recientes:** aparecen las carpetas que hayas abierto con la extensión conectada. Con VS Code cerrado, usa **Abrir VS Code**.
 - **Tareas:** sin código de salida, como al pararlas a mano, la tecla vuelve a su estado normal.
+- **IA:** para abrirla en VS Code hace falta la extensión oficial de cada asistente. Si no está, la tecla dice `Falta la extension`.
+- **Terminal de administrador:** en Windows lo confirmas en el aviso del sistema. En Linux se abre dentro de VS Code con `sudo`.
 - Los textos están solo en español.
 
 ### Diferencias entre los dos programas
@@ -144,7 +163,7 @@ Antes de enviar cambios, ejecuta `npm run build`, `npm run lint`, `npm test` y `
 
 ## 📜 Licencia
 
-[MIT](LICENSE). Incluye [sdpi-components](https://sdpi-components.dev), de Corsair Memory Inc. y colaboradores.
+[MIT](LICENSE). Incluye [sdpi-components](https://sdpi-components.dev), de Corsair Memory Inc. y colaboradores. Los avisos de todas las dependencias van dentro de cada paquete, en `THIRD-PARTY-NOTICES.txt`.
 
 Proyecto independiente, sin relación con Microsoft, Elgato ni OpenDeck.
 

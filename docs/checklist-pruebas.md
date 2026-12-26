@@ -22,7 +22,7 @@ Estas pruebas las hace una persona, con el dispositivo físico. Repite la parte 
 
 ### Emparejamiento
 
-- [ ] Aparecen las diez acciones con su icono.
+- [ ] Aparecen las catorce acciones con su icono.
 - [ ] Sin la extensión, las teclas dicen `Sin VS Code`. Con ella y sin código, `Sin emparejar`.
 - [ ] En **Conexión**, **Mostrar y copiar** enseña el código y lo copia.
 - [ ] Tras **Stream Deck: Emparejar**, la tecla muestra el nombre de la ventana.
@@ -32,11 +32,16 @@ Estas pruebas las hace una persona, con el dispositivo físico. Repite la parte 
 
 ### Acciones
 
-- [ ] **Atajo**: los ocho modos hacen lo que dicen.
+- [ ] **Abrir VS Code**: con VS Code cerrado, lo abre. Abierto, abre otra ventana. Con «La ventana que ya está abierta», la trae delante. Al salir del programa del Stream Deck, VS Code sigue abierto.
+- [ ] **Atajo**: todos los modos hacen lo que dicen.
 - [ ] **Ejecutar comando**: uno fuera de la lista abre la confirmación. Prueba las tres respuestas.
 - [ ] **Tarea**: la lista se carga, y la tecla pasa a en curso y después a correcta o error.
 - [ ] **Depuración**: iniciar, pausa en un punto, los tres pasos, continuar, reiniciar y parar.
 - [ ] **Terminal**: el comando fijo pide permiso la primera vez y se ejecuta.
+- [ ] **Terminal**: nuevo, externo y de administrador se abren en la carpeta del proyecto. Al rechazar el aviso de Windows, la tecla dice `Denegado`.
+- [ ] **IA**: cada asistente instalado abre una pestaña junto a los chats (por defecto), su barra lateral y su web.
+- [ ] **Página web**: se abre en el navegador y dentro de VS Code.
+- [ ] **Carpeta**: abre el proyecto en el gestor predeterminado, y en otro con `fileManager`.
 - [ ] **Git**: rama y cambios correctos. Commit y push piden confirmación, en un repositorio de pruebas.
 - [ ] **Estado**: los tres modos cambian al editar.
 

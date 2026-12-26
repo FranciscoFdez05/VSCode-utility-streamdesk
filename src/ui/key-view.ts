@@ -18,6 +18,8 @@ export const errorTexts: Record<ErrorCode, string> = {
 	busy: "Responde\nen VS Code",
 	untrusted: "Carpeta no\nconfiable",
 	notFound: "No existe",
+	notInstalled: "Falta la\nextension",
+	noFolder: "Sin\ncarpeta",
 	noSession: "Sin\ndepuracion",
 	noRepository: "Sin\nrepo Git",
 	nothingToCommit: "Sin\ncambios",

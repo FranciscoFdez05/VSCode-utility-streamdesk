@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
 	"Name": "VSCode Utility Streamdesk",
-	"Version": "0.2.0.0",
+	"Version": "0.4.0.0",
 	"Author": "Francisco",
 	"Description": "Controla y vigila Visual Studio Code desde el Stream Deck.",
 	"Actions": [
@@ -17,6 +17,23 @@
 			"States": [
 				{
 					"Image": "imgs/actions/connection/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Abrir VS Code",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.launch",
+			"Icon": "imgs/actions/launch/icon",
+			"Tooltip": "Abre una ventana nueva de VS Code, o una carpeta reciente, aunque esté cerrado.",
+			"PropertyInspectorPath": "ui/launch.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/launch/key",
 					"TitleAlignment": "bottom",
 					"FontSize": 10
 				}
@@ -43,7 +60,7 @@
 			"Name": "Atajo",
 			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.shortcut",
 			"Icon": "imgs/actions/shortcut/icon",
-			"Tooltip": "Guardar todo, formatear, paleta, apertura rápida, modo zen y barras.",
+			"Tooltip": "Buscador, paleta, archivo o ventana nuevos, guardar, pestañas, barras y más.",
 			"PropertyInspectorPath": "ui/shortcut.html",
 			"Controllers": [
 				"Keypad"
@@ -94,7 +111,7 @@
 			"Name": "Terminal",
 			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.terminal",
 			"Icon": "imgs/actions/terminal/icon",
-			"Tooltip": "Abre el terminal o ejecuta un comando fijo.",
+			"Tooltip": "Abre un terminal en VS Code, externo o de administrador, o ejecuta un comando fijo.",
 			"PropertyInspectorPath": "ui/terminal.html",
 			"Controllers": [
 				"Keypad"
@@ -153,6 +170,57 @@
 			"States": [
 				{
 					"Image": "imgs/actions/window/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "IA",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.assistant",
+			"Icon": "imgs/actions/assistant/icon",
+			"Tooltip": "Abre Claude, ChatGPT, Copilot o Gemini en VS Code o en la web.",
+			"PropertyInspectorPath": "ui/assistant.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/assistant/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Página web",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.web",
+			"Icon": "imgs/actions/web/icon",
+			"Tooltip": "Abre una página en el navegador o dentro de VS Code.",
+			"PropertyInspectorPath": "ui/web.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/web/key",
+					"TitleAlignment": "bottom",
+					"FontSize": 10
+				}
+			]
+		},
+		{
+			"Name": "Carpeta",
+			"UUID": "com.franciscofdez05.vscode-utility-streamdesk.folder",
+			"Icon": "imgs/actions/folder/icon",
+			"Tooltip": "Abre la carpeta del proyecto en tu gestor de archivos.",
+			"PropertyInspectorPath": "ui/folder.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/actions/folder/key",
 					"TitleAlignment": "bottom",
 					"FontSize": 10
 				}

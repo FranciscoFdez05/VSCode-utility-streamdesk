@@ -1,6 +1,6 @@
 {
 	"name": "vscode-utility-streamdesk",
-	"version": "0.2.0",
+	"version": "0.4.0",
 	"private": true,
 	"description": "Stream Deck and OpenDeck plugin that controls Visual Studio Code",
 	"license": "MIT",
@@ -15,6 +15,7 @@
 		"link": "streamdeck link com.franciscofdez05.vscode-utility-streamdesk.sdPlugin",
 		"pack": "npm run build && npm run pack:plugin && npm run pack:extension",
 		"test:extension": "node scripts/run-extension-tests.mjs",
+		"release:files": "node scripts/prepare-release.mjs",
 		"pack:plugin": "streamdeck pack com.franciscofdez05.vscode-utility-streamdesk.sdPlugin --output dist --force --no-update-check",
 		"pack:extension": "cd vscode-extension && vsce package --no-dependencies --out ../dist/vscode-utility-streamdesk.vsix"
 	},

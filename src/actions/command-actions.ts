@@ -39,7 +39,18 @@ const shortcuts = {
 	zenMode: { command: "workbench.action.toggleZenMode", text: "Modo zen" },
 	sidebar: { command: "workbench.action.toggleSidebarVisibility", text: "Barra\nlateral" },
 	secondarySidebar: { command: "workbench.action.toggleAuxiliaryBar", text: "Barra\nsecundaria" },
-	panel: { command: "workbench.action.togglePanel", text: "Panel" }
+	panel: { command: "workbench.action.togglePanel", text: "Panel" },
+	search: { command: "workbench.action.quickOpenWithModes", text: "Buscar en\nVS Code" },
+	findInFiles: { command: "workbench.action.findInFiles", text: "Buscar\ntexto" },
+	goToSymbol: { command: "workbench.action.gotoSymbol", text: "Ir a\nsímbolo" },
+	newFile: { command: "workbench.action.files.newUntitledFile", text: "Archivo\nnuevo" },
+	newWindow: { command: "workbench.action.newWindow", text: "Ventana\nnueva" },
+	closeEditor: { command: "workbench.action.closeActiveEditor", text: "Cerrar\npestaña" },
+	reopenEditor: { command: "workbench.action.reopenClosedEditor", text: "Reabrir\npestaña" },
+	splitEditor: { command: "workbench.action.splitEditor", text: "Dividir\neditor" },
+	explorer: { command: "workbench.view.explorer", text: "Explorador" },
+	quickChat: { command: "workbench.action.quickchat.toggle", text: "Chat\nrápido" },
+	settings: { command: "workbench.action.openSettings", text: "Ajustes" }
 } satisfies Partial<Record<IconName, { command: string; text: string }>>;
 
 type ShortcutName = keyof typeof shortcuts;

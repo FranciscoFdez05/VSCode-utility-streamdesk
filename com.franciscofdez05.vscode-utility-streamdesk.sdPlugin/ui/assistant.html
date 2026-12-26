@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<title>IA</title>
+		<meta charset="utf-8" />
+		<link rel="stylesheet" href="common.css" />
+		<script src="vendor/sdpi-components.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="Asistente">
+			<sdpi-select setting="assistant" default="claude">
+				<option value="claude">Claude</option>
+				<option value="chatgpt">ChatGPT (Codex)</option>
+				<option value="copilot">GitHub Copilot</option>
+				<option value="gemini">Gemini</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="Abrir">
+			<sdpi-select setting="place" default="new">
+				<option value="new">Pestaña nueva, junto a los chats</option>
+				<option value="panel">Barra lateral de VS Code</option>
+				<option value="web">Su web en el navegador</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item>
+			<p class="note">Para abrirlo en VS Code hace falta su extensión oficial. Gemini no tiene chat en pestaña: abre siempre su panel.</p>
+		</sdpi-item>
+		<sdpi-item label="Ventana">
+			<sdpi-select setting="window" datasource="getWindows" default="focused" loading="Cargando..." show-refresh></sdpi-select>
+		</sdpi-item>
+		<script src="common.js"></script>
+	</body>
+</html>

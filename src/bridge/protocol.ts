@@ -35,6 +35,8 @@ export const authOkSchema = z.strictObject({ type: z.literal("authOk"), proof: p
 
 export const debugOperations = ["start", "stop", "restart", "continue", "stepOver", "stepInto", "stepOut"] as const;
 export const gitOperations = ["commit", "push", "pull", "sync"] as const;
+export const assistantNames = ["claude", "chatgpt", "copilot", "gemini"] as const;
+export const assistantPlaces = ["panel", "new", "web"] as const;
 
 export const requestBodySchema = z.discriminatedUnion("action", [
 	z.strictObject({
@@ -49,7 +51,11 @@ export const requestBodySchema = z.discriminatedUnion("action", [
 	z.strictObject({ action: z.literal("runTerminalCommand"), text: terminalTextSchema }),
 	z.strictObject({ action: z.literal("git"), operation: z.enum(gitOperations) }),
 	z.strictObject({ action: z.literal("openFolder"), uri: uriSchema.regex(/^(file|vscode-remote):\/\//) }),
-	z.strictObject({ action: z.literal("revealWindow") })
+	z.strictObject({ action: z.literal("revealWindow") }),
+	z.strictObject({ action: z.literal("openTerminal"), isAdmin: z.boolean() }),
+	z.strictObject({ action: z.literal("openFileManager"), target: z.enum(["project", "file"]) }),
+	z.strictObject({ action: z.literal("openAssistant"), assistant: z.enum(assistantNames), place: z.enum(assistantPlaces) }),
+	z.strictObject({ action: z.literal("openUrl"), url: uriSchema.regex(/^https?:\/\//), isInEditor: z.boolean() })
 ]);
 
 export const requestSchema = z.strictObject({ type: z.literal("request"), id: requestIdSchema, body: requestBodySchema });
@@ -76,6 +82,8 @@ export const errorCodes = [
 	"busy",
 	"untrusted",
 	"notFound",
+	"notInstalled",
+	"noFolder",
 	"noSession",
 	"noRepository",
 	"nothingToCommit",
@@ -103,6 +111,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
 
 export type DebugOperation = (typeof debugOperations)[number];
 export type GitOperation = (typeof gitOperations)[number];
+export type AssistantName = (typeof assistantNames)[number];
+export type AssistantPlace = (typeof assistantPlaces)[number];
 export type ErrorCode = (typeof errorCodes)[number];
 export type TaskStatus = (typeof taskStatuses)[number];
 export type RequestBody = z.infer<typeof requestBodySchema>;

@@ -13,6 +13,13 @@ export function getWindowUri(): vscode.Uri | undefined {
 	return uri && ["file", "vscode-remote"].includes(uri.scheme) ? uri : undefined;
 }
 
+// Carpeta del proyecto en este equipo: la del archivo activo si hay varias.
+export function getProjectFolder(): vscode.Uri | undefined {
+	const document = vscode.window.activeTextEditor?.document;
+	const folder = (document && vscode.workspace.getWorkspaceFolder(document.uri)) ?? vscode.workspace.workspaceFolders?.[0];
+	return folder?.uri;
+}
+
 function countDiagnostics(): WindowState["diagnostics"] {
 	let errors = 0;
 	let warnings = 0;

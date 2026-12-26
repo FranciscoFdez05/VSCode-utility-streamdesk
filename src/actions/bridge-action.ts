@@ -51,6 +51,11 @@ export abstract class BridgeAction<TSettings extends TargetSettings & JsonObject
 		return false;
 	}
 
+	// Donde esta la pregunta que hay que responder.
+	protected getWaitingText(_settings: TSettings): string {
+		return "Confirma\nen VS Code";
+	}
+
 	protected getOfflineView(settings: TSettings): KeyView | undefined {
 		const target = this.hub.resolve(settings.window);
 		return "problem" in target ? { icon: this.getIcon(settings), tone: "idle", text: unavailabilityTexts[target.problem] } : undefined;
@@ -84,8 +89,7 @@ export abstract class BridgeAction<TSettings extends TargetSettings & JsonObject
 
 	override async onKeyDown(ev: KeyDownEvent<TSettings>): Promise<void> {
 		const settings = ev.payload.settings;
-		// En una multiaccion la tecla no siempre es visible.
-		const key: VisibleKey<TSettings> = this.keys.get(ev.action.id) ?? { action: ev.action, settings, isBusy: false };
+		const key = this.getKey(ev);
 		const window = this.getTargetWindow(settings);
 		if (!window) {
 			await ev.action.showAlert();
@@ -100,7 +104,7 @@ export abstract class BridgeAction<TSettings extends TargetSettings & JsonObject
 			return;
 		}
 		key.isBusy = true;
-		const result = await this.hub.request(this.getRequestWindowId(window, settings), request, () => this.showMessage(key, "Confirma\nen VS Code"));
+		const result = await this.hub.request(this.getRequestWindowId(window, settings), request, () => this.showMessage(key, this.getWaitingText(settings)));
 		key.isBusy = false;
 		if (result.error) {
 			await this.fail(key, errorTexts[result.error]);
@@ -110,6 +114,11 @@ export abstract class BridgeAction<TSettings extends TargetSettings & JsonObject
 		if (this.showsOk) {
 			await ev.action.showOk();
 		}
+	}
+
+	// En una multiaccion la tecla no siempre es visible.
+	protected getKey(ev: KeyDownEvent<TSettings>): VisibleKey<TSettings> {
+		return this.keys.get(ev.action.id) ?? { action: ev.action, settings: ev.payload.settings, isBusy: false };
 	}
 
 	override async onSendToPlugin(ev: SendToPluginEvent<JsonValue, TSettings>): Promise<void> {
@@ -132,6 +141,10 @@ export abstract class BridgeAction<TSettings extends TargetSettings & JsonObject
 	// Ventana que ejecuta la peticion. Solo cambia en la accion que salta entre ventanas.
 	protected getRequestWindowId(target: RegisteredWindow, _settings: TSettings): string {
 		return target.id;
+	}
+
+	protected listRecentFolders(): SelectItem[] {
+		return this.hub.config.recentFolders.map((folder) => ({ value: folder.uri, label: folder.name }));
 	}
 
 	private listWindows(settings: TSettings): SelectItem[] {
@@ -168,7 +181,7 @@ export abstract class BridgeAction<TSettings extends TargetSettings & JsonObject
 		}
 	}
 
-	private async fail(key: VisibleKey<TSettings>, message: string): Promise<void> {
+	protected async fail(key: VisibleKey<TSettings>, message: string): Promise<void> {
 		this.showMessage(key, message);
 		key.messageTimer = setTimeout(() => this.clearMessage(key), messageMs);
 		await key.action.showAlert();

@@ -1,5 +1,6 @@
 **
 !dist/extension.js
+!dist/THIRD-PARTY-NOTICES.txt
 !icon.png
 !package.json
 !README.md

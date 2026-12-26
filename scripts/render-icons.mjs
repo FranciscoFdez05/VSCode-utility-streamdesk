@@ -31,6 +31,7 @@ function createListIcon(size, icon) {
 
 const actionIcons = {
 	connection: "connection",
+	launch: "launch",
 	command: "command",
 	shortcut: "shortcut",
 	task: "task",
@@ -39,6 +40,9 @@ const actionIcons = {
 	git: "gitView",
 	status: "problems",
 	window: "windowNext",
+	assistant: "assistant",
+	web: "web",
+	folder: "folder",
 	dial: "tabs"
 };
 
@@ -64,7 +68,12 @@ const previewKeys = [
 	["terminal", "normal", "npm start"],
 	["unsaved", "warning", "3 sin\nguardar"],
 	["commandPalette", "normal", "Paleta"],
-	["windowNext", "normal", "mi-api"]
+	["windowNext", "normal", "mi-api"],
+	["launch", "normal", "Abrir\nVS Code"],
+	["assistant", "normal", "Claude"],
+	["web", "normal", "github.com"],
+	["folder", "normal", "Carpeta\nproyecto"],
+	["terminalAdmin", "normal", "Terminal\nadmin"]
 ];
 const [keySize, gap, columns] = [144, 24, 5];
 const previewWidth = columns * keySize + (columns + 1) * gap;

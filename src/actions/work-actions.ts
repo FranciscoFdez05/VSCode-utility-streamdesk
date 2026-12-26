@@ -108,10 +108,31 @@ export class DebugAction extends BridgeAction<DebugSettings> {
 
 type TerminalSettings = TargetSettings & { mode?: string; text?: string; label?: string };
 
+function getTerminalView(settings: TerminalSettings): { icon: IconName; text: string } {
+	switch (settings.mode) {
+		case "new":
+			return { icon: "terminal", text: "Terminal\nnuevo" };
+		case "external":
+			return { icon: "terminalExternal", text: "Terminal\nexterno" };
+		case "admin":
+			return { icon: "terminalAdmin", text: "Terminal\nadmin" };
+		case "split":
+			return { icon: "terminal", text: "Dividir\nterminal" };
+		case "clear":
+			return { icon: "terminal", text: "Limpiar\nterminal" };
+		default:
+			return { icon: "terminal", text: "Terminal" };
+	}
+}
+
 @action({ UUID: "com.franciscofdez05.vscode-utility-streamdesk.terminal" })
 export class TerminalAction extends BridgeAction<TerminalSettings> {
-	protected override getIcon(): IconName {
-		return "terminal";
+	protected override getIcon(settings: TerminalSettings): IconName {
+		return getTerminalView(settings).icon;
+	}
+
+	protected override getWaitingText(settings: TerminalSettings): string {
+		return settings.mode === "admin" ? "Confirma\nel permiso" : super.getWaitingText(settings);
 	}
 
 	protected override getView(settings: TerminalSettings): KeyView {
@@ -119,7 +140,7 @@ export class TerminalAction extends BridgeAction<TerminalSettings> {
 			const text = settings.label?.trim() || settings.text?.trim();
 			return { icon: "terminal", tone: text ? "normal" : "idle", text: wrapText(text || "Escribe comando") };
 		}
-		return { icon: "terminal", tone: "normal", text: settings.mode === "new" ? "Terminal\nnuevo" : "Terminal" };
+		return { ...getTerminalView(settings), tone: "normal" };
 	}
 
 	protected override getRequest(settings: TerminalSettings): RequestBody | undefined {
@@ -129,7 +150,15 @@ export class TerminalAction extends BridgeAction<TerminalSettings> {
 				return text ? { action: "runTerminalCommand", text } : undefined;
 			}
 			case "new":
-				return { action: "executeCommand", command: "workbench.action.terminal.new" };
+				return { action: "openTerminal", isAdmin: false };
+			case "admin":
+				return { action: "openTerminal", isAdmin: true };
+			case "external":
+				return { action: "executeCommand", command: "workbench.action.terminal.openNativeConsole" };
+			case "split":
+				return { action: "executeCommand", command: "workbench.action.terminal.split" };
+			case "clear":
+				return { action: "executeCommand", command: "workbench.action.terminal.clear" };
 			default:
 				return { action: "executeCommand", command: "workbench.action.terminal.toggleTerminal" };
 		}

@@ -1,18 +1,23 @@
+import path from "node:path";
 import * as vscode from "vscode";
 
-import type { DebugOperation, ErrorCode, GitOperation, RequestBody, RequestResult } from "../../src/bridge/protocol.js";
+import type { AssistantName, AssistantPlace, DebugOperation, ErrorCode, GitOperation, RequestBody, RequestResult } from "../../src/bridge/protocol.js";
 import type { Approvals, ApprovalSubject } from "./approvals.js";
+import { assistants, getAssistantArguments } from "./assistants.js";
 import { decideCommand } from "./command-policy.js";
 import type { Confirmations } from "./confirmation.js";
 import { countChanges, type GitService } from "./git.js";
+import { openAdminTerminal, openFolder } from "./system.js";
 import { createTaskKey, describeTaskExecution, findTask, listTasks, type TaskTracker } from "./tasks.js";
-import { getWindowUri } from "./window-state.js";
+import { getProjectFolder, getWindowUri } from "./window-state.js";
 
 export const configurationSection = "vscodeUtilityStreamdesk";
 
 const terminalName = "Stream Deck";
 // Los selectores no terminan hasta que eliges algo: pasado este tiempo, el comando se da por lanzado.
 const dispatchMs = 1500;
+// Si una pagina tarda mas en abrirse, es que VS Code esta preguntando si te fias de ella.
+const questionMs = 1000;
 
 type Notify = () => void;
 
@@ -57,6 +62,14 @@ export class RequestHandler {
 				return {};
 			case "revealWindow":
 				return { error: await this.revealWindow() };
+			case "openTerminal":
+				return { error: await this.openTerminal(body.isAdmin, notify) };
+			case "openFileManager":
+				return { error: await this.openFileManager(body.target) };
+			case "openAssistant":
+				return { error: await this.openAssistant(body.assistant, body.place, notify) };
+			case "openUrl":
+				return { error: await this.openUrl(body.url, body.isInEditor, notify) };
 		}
 	}
 
@@ -148,10 +161,76 @@ export class RequestHandler {
 			return error;
 		}
 		const existing = vscode.window.terminals.find((terminal) => terminal.name === terminalName && terminal.exitStatus === undefined);
-		const terminal = existing ?? vscode.window.createTerminal({ name: terminalName });
+		const terminal = existing ?? vscode.window.createTerminal({ name: terminalName, cwd: getProjectFolder() });
 		terminal.show(true);
 		terminal.sendText(text, true);
 		return undefined;
+	}
+
+	// Siempre en la carpeta del proyecto. Sin carpeta abierta, en la del usuario.
+	private async openTerminal(isAdmin: boolean, notify: Notify): Promise<ErrorCode | undefined> {
+		const folder = getProjectFolder();
+		if (!isAdmin) {
+			vscode.window.createTerminal({ cwd: folder }).show();
+			return undefined;
+		}
+		if (!vscode.workspace.isTrusted) {
+			return "untrusted";
+		}
+		if (process.platform !== "win32") {
+			// Fuera de Windows no hay una forma comun de abrir un terminal elevado: sudo pide la clave en el integrado.
+			vscode.window.createTerminal({ name: "sudo", cwd: folder, shellPath: "sudo", shellArgs: ["-s"] }).show();
+			return undefined;
+		}
+		notify();
+		return (await openAdminTerminal(folder?.scheme === "file" ? folder.fsPath : undefined)) ? undefined : "denied";
+	}
+
+	private async openFileManager(target: "project" | "file"): Promise<ErrorCode | undefined> {
+		const uri = target === "file" ? vscode.window.activeTextEditor?.document.uri : getProjectFolder();
+		if (uri?.scheme !== "file") {
+			return "noFolder";
+		}
+		await openFolder(target === "file" ? path.dirname(uri.fsPath) : uri.fsPath, this.getSetting("fileManager", "").trim());
+		return undefined;
+	}
+
+	private async openAssistant(assistant: AssistantName, place: AssistantPlace, notify: Notify): Promise<ErrorCode | undefined> {
+		const target = assistants[assistant][place];
+		if (place === "web") {
+			return this.openInBrowser(target, notify);
+		}
+		try {
+			await this.dispatch(target, getAssistantArguments(assistant, place));
+			return undefined;
+		} catch (error) {
+			// Es lo que responde VS Code cuando ninguna extension ofrece el comando.
+			if (error instanceof Error && error.message.includes("not found")) {
+				return "notInstalled";
+			}
+			throw error;
+		}
+	}
+
+	private async openUrl(url: string, isInEditor: boolean, notify: Notify): Promise<ErrorCode | undefined> {
+		if (!isInEditor) {
+			return this.openInBrowser(url, notify);
+		}
+		const error = await this.confirmations.ask("El Stream Deck quiere abrir una página dentro de VS Code.", url, notify, this.createSubject("url", url));
+		if (!error) {
+			await this.dispatch("simpleBrowser.show", [url]);
+		}
+		return error;
+	}
+
+	// VS Code ya pregunta por las paginas que no estan entre sus dominios de confianza.
+	private async openInBrowser(url: string, notify: Notify): Promise<ErrorCode | undefined> {
+		const timer = setTimeout(notify, questionMs);
+		try {
+			return (await vscode.env.openExternal(vscode.Uri.parse(url, true))) ? undefined : "denied";
+		} finally {
+			clearTimeout(timer);
+		}
 	}
 
 	private async runGit(operation: GitOperation, notify: Notify): Promise<ErrorCode | undefined> {

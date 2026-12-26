@@ -42,6 +42,6 @@ export class WindowAction extends BridgeAction<WindowSettings> {
 	}
 
 	protected override async getItems(event: string): Promise<SelectItem[] | undefined> {
-		return event === "getFolders" ? this.hub.config.recentFolders.map((folder) => ({ value: folder.uri, label: folder.name })) : undefined;
+		return event === "getFolders" ? this.listRecentFolders() : undefined;
 	}
 }
